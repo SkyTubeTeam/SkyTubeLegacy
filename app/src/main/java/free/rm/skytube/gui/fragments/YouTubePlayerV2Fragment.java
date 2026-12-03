@@ -266,6 +266,10 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
             }
         });
         fragmentBinding.commentsDrawer.setOnDrawerOpenListener(() -> {
+            if (fragmentBinding == null) {
+                return;
+            }
+
             if (commentsAdapter == null) {
                 commentsAdapter = CommentsAdapter.createAdapter(getActivity(), this, youTubeVideo.getId(),
                         fragmentBinding.commentsExpandableListView, fragmentBinding.commentsProgressBar,
@@ -969,6 +973,10 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
 
         @Override
         public void onCommentsGesture() {
+            if (fragmentBinding == null) {
+                return;
+            }
+
             if (SkyTubeApp.isConnected(requireContext())) {
                 fragmentBinding.commentsDrawer.animateOpen();
             } else {
@@ -980,11 +988,19 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
 
         @Override
         public void onVideoDescriptionGesture() {
+            if (fragmentBinding == null) {
+                return;
+            }
+
             fragmentBinding.desDrawer.animateOpen();
         }
 
         @Override
         public void onDoubleTap() {
+            if (fragmentBinding == null) {
+                return;
+            }
+
             // if the user is playing a video...
             if (player.getPlayWhenReady()) {
                 // pause video - without showing the controller automatically
@@ -1011,6 +1027,12 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
          * Hide or display the HUD depending if the HUD is currently visible or not.
          */
         private boolean showOrHideHud() {
+            // The gesture detector may deliver a delayed single tap after the fragment's view
+            // has been destroyed (and the binding released).
+            if (fragmentBinding == null) {
+                return false;
+            }
+
             if (fragmentBinding.commentsDrawer.isOpened()) {
                 fragmentBinding.commentsDrawer.animateClose();
                 return !isControllerVisible;
@@ -1040,7 +1062,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
 
         @Override
         public void adjustBrightness(double adjustPercent) {
-            if (disableGestures) {
+            if (fragmentBinding == null || disableGestures) {
                 return;
             }
 
@@ -1058,7 +1080,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
 
         @Override
         public void adjustVolumeLevel(double adjustPercent) {
-            if (disableGestures) {
+            if (fragmentBinding == null || disableGestures) {
                 return;
             }
 
@@ -1108,7 +1130,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
 
         @Override
         public void adjustVideoPosition(double adjustPercent, boolean forwardDirection) {
-            if (disableGestures) {
+            if (fragmentBinding == null || disableGestures) {
                 return;
             }
 
@@ -1151,16 +1173,24 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
 
         @Override
         public Rect getPlayerViewRect() {
+            if (fragmentBinding == null) {
+                return new Rect();
+            }
+
             return new Rect(fragmentBinding.playerView.getLeft(), fragmentBinding.playerView.getTop(),
                     fragmentBinding.playerView.getRight(), fragmentBinding.playerView.getBottom());
         }
 
         private void showIndicator() {
-            fragmentBinding.indicatorView.setVisibility(View.VISIBLE);
+            if (fragmentBinding != null) {
+                fragmentBinding.indicatorView.setVisibility(View.VISIBLE);
+            }
         }
 
         private void hideIndicator() {
-            fragmentBinding.indicatorView.setVisibility(View.GONE);
+            if (fragmentBinding != null) {
+                fragmentBinding.indicatorView.setVisibility(View.GONE);
+            }
         }
 
         /**
