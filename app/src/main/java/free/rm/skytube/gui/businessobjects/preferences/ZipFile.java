@@ -19,8 +19,6 @@ package free.rm.skytube.gui.businessobjects.preferences;
 
 import android.util.Log;
 
-import org.apache.commons.codec.Charsets;
-
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -84,7 +82,7 @@ public class ZipFile {
 							copyStream(zipInputStream, sw);
 							result.put(
 									zipEntry.getName().toLowerCase(),
-									new JsonFile(zipEntry.getName(), new String(sw.toByteArray(), Charsets.UTF_8)));
+									new JsonFile(zipEntry.getName(), new String(sw.toByteArray(), "UTF-8")));
 						}
 					} else {
 						FileOutputStream fout = new FileOutputStream(new File(extractionDirectory, zipEntry.getName()));
