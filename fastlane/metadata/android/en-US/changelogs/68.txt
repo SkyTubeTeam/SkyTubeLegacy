@@ -1,0 +1,6 @@
+* Add filter panel for subscriptions, bookmarks and downloads
+* Consolidate databases into one with automatic migration
+* Fix feed filtering and speed up the subscriptions feed with a new index
+* Fix download crashes and improve download error reporting
+* Remove YouTube API key handling and the built-in YouTube player
+* Use Maven Central libraries and update NewPipeExtractor

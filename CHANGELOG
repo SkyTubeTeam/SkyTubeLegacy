@@ -1,3 +1,15 @@
+v3.008 - 2026-12-30
+ - Add a filter panel for subscriptions, bookmarks and downloads (title, publish date, duration and watched state)
+ - Consolidate the separate databases into one, automatically migrating existing data and older backups
+ - Optimize the cleaner dialog database usage
+ - Fix feed filtering after configuration changes and add a new index to speed up the filtered subscriptions feed
+ - Reposition the filter icon in the main menu
+ - Fix crashes in DownloadMission and when starting video/audio downloads back-to-back
+ - More detailed error reporting when downloads fail
+ - Remove the YouTube API key handling and the built-in YouTube player
+ - Use libraries from Maven Central and update NewPipeExtractor
+ - Updated translations for: Bulgarian, Chinese (Simplified), Czech, Estonian, Hungarian, Italian, Japanese, Russian, Slovak
+
 v3.004 - 2026-11-25
  - Port the NewPipe file downloader so files are downloaded multithreaded
  - Replace Gson with a custom serialization format for downloads
