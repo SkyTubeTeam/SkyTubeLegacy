@@ -93,6 +93,12 @@ android {
     }
 }
 
+configurations.all {
+    // Guava (from language-detector) already contains ListenableFuture;
+    // exclude the standalone artifact pulled in by androidx.concurrent
+    exclude group: 'com.google.guava', module: 'listenablefuture'
+}
+
 dependencies {
 /** Desugaring **/
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.0.2'
@@ -171,7 +177,6 @@ dependencies {
 
     // Language Detection Library for Java
     implementation('com.optimaize.languagedetector:language-detector:0.6') {
-        exclude group: 'com.google.guava', module: 'guava'
         exclude group: 'com.intellij', module: 'annotations'
     }
 
