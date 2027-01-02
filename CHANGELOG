@@ -1,3 +1,16 @@
+v3.009 - 2027-01-02
+ - Add video blocker based on keywords
+ - Add new trending datasources to display podcasts, game videos, etc.
+ - Improved video/audio stream selection
+ - Fix a crash in the download service
+ - Better error dialog in the video player
+ - Add another API check on app startup
+ - Remove unnecessary dialog library and make the preference style darker
+ - Fix APK filename prefix
+ - Remove unnecessary labels
+ - Upgrade desugar_jdk_libs to 2.1.5
+ - Updated translations for: Albanian, Bulgarian, Chinese (Simplified), Estonian, Hungarian, Polish, Russian, Swedish
+
 v3.008 - 2026-12-30
  - Add a filter panel for subscriptions, bookmarks and downloads (title, publish date, duration and watched state)
  - Consolidate the separate databases into one, automatically migrating existing data and older backups
