@@ -1,0 +1,8 @@
+* Add video blocker based on keywords
+* Add new trending datasources (podcasts, game videos, etc.)
+* Improved video/audio stream selection
+* Fix a crash in the download service
+* Better error dialog in the video player
+* Darker preference style, remove unnecessary dialog library
+* Fix APK filename prefix
+* Updated translations: Albanian, Bulgarian, Chinese (Simplified), Estonian, Hungarian, Polish, Russian, Swedish
