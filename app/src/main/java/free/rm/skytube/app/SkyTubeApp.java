@@ -317,7 +317,9 @@ public class SkyTubeApp extends MultiDexApplication {
     @Nullable
     public static Activity getCurrentActivity() {
         Activity activity = skyTubeApp != null ? skyTubeApp.currentActivityRef.get() : null;
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+        // isDestroyed() requires API 17+; on older versions isFinishing() is the best available check.
+        if (activity == null || activity.isFinishing()
+                || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && activity.isDestroyed())) {
             return null;
         }
         return activity;
