@@ -599,7 +599,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
                                                                 // before the video streams are retrieved (such action would cause the app
                                                                 // to crash if not catered for...).
                                                                 if (isVisible()) {
-                                                                    StreamSelectionPolicy selectionPolicy = SkyTubeApp.getSettings().getDesiredVideoResolution(false);
+                                                                    StreamSelectionPolicy selectionPolicy = SkyTubeApp.getSettings().getDesiredVideoResolution(false).withAllowVideoOnly(true);
                                                                     StreamSelectionPolicy.StreamSelection selection = selectionPolicy.select(desiredStream);
                                                                     if (selection != null) {
                                                                         Uri uri = selection.getVideoStreamUri();
@@ -615,6 +615,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
                                                                         // re-run `onPrepareOptionsMenu` to populate the Quality submenu with it.
                                                                         requireActivity().invalidateOptionsMenu();
                                                                     } else {
+                                                                        Logger.e(YouTubePlayerV2Fragment.this, "Stream selection failed for policy %s:\n%s", selectionPolicy, selectionPolicy.getSelectionFailureDetails(desiredStream));
                                                                         videoPlaybackError(selectionPolicy.getErrorMessage(getContext()));
                                                                     }
                                                                 }
