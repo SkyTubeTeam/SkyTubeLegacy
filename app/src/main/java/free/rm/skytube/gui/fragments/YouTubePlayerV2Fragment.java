@@ -29,6 +29,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -49,6 +50,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
+import androidx.core.text.HtmlCompat;
 import androidx.media.AudioManagerCompat;
 
 import com.bumptech.glide.Glide;
@@ -331,11 +333,16 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
                     }
 
                     boolean askForDelete = askForDelete(error);
-                    String errorMessage = error.getCause().getMessage();
+                    Throwable cause = error.getCause() != null ? error.getCause() : error;
+                    String errorMessage = cause.getMessage();
+                    if (errorMessage == null || errorMessage.isEmpty()) {
+                        errorMessage = cause.getClass().getSimpleName();
+                    }
                     Context ctx = YouTubePlayerV2Fragment.this.getContext();
+                    int contentRes = askForDelete ? R.string.error_downloaded_file_is_corrupted : R.string.error_video_parse_error;
                     new SkyTubeMaterialDialog(ctx)
                             .onNegativeOrCancel(dialog -> closeActivity())
-                            .content(askForDelete ? R.string.error_downloaded_file_is_corrupted : R.string.error_video_parse_error, errorMessage)
+                            .content(HtmlCompat.fromHtml(ctx.getString(contentRes, TextUtils.htmlEncode(errorMessage)), HtmlCompat.FROM_HTML_MODE_LEGACY))
                             .title(R.string.error_video_play)
                             .negativeText(R.string.close)
                             .positiveText(null)
@@ -634,6 +641,9 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
         if (ctx == null) {
             Logger.e(YouTubePlayerV2Fragment.this, "Error during getting stream: %s", errorMessage);
             return;
+        }
+        if (errorMessage == null || errorMessage.isEmpty()) {
+            errorMessage = ctx.getString(R.string.error);
         }
         new SkyTubeMaterialDialog(ctx)
                 .content(errorMessage)
